@@ -33,6 +33,7 @@ ART = {
   f'<path d="M132 174h136l-18 84h-100z" fill="{W}"/><rect x="120" y="160" width="160" height="26" rx="10" fill="{INK}"/><path d="M200 160V92" stroke="{INK}" stroke-width="10"/><path d="M200 112c-60 4-72-36-72-60 48-4 74 20 72 60zM200 100c56 0 70-34 70-58-46-2-72 20-70 58z" fill="{{a}}"/>'),
 }
 
+
 OUT.mkdir(parents=True, exist_ok=True)
 for name, (c1, c2, accent, art) in ART.items():
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">'
