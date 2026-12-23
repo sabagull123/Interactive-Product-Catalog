@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism Market | Interactive Product Catalog</title>
+  <meta name="description" content="A portfolio learning project: a searchable, filterable catalog of fictional products.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l14 26H2z' fill='%237c3aed'/></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-violet-50 font-sans text-slate-900 antialiased">
+  <a href="#catalog" class="sr-only z-50 rounded-lg bg-yellow-300 px-4 py-2 font-bold text-slate-900 focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to products</a>
+
+  <header class="sticky top-0 z-40 bg-indigo-950/95 text-white shadow-lg backdrop-blur">
+    <nav aria-label="Main" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#main" class="rounded-lg text-2xl font-extrabold">Prism<span class="text-pink-300">Market</span></a>
+      <ul class="hidden gap-2 md:flex">
+        <li><a class="nav-link" href="#main">Home</a></li>
+        <li><a class="nav-link" href="#catalog">Catalog</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+      <button id="menu-button" type="button" class="nav-link border border-white/40 md:hidden" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </nav>
+    <ul id="mobile-menu" class="grid gap-1 border-t border-white/15 px-4 py-3 md:hidden" hidden>
+      <li><a class="nav-link block" href="#main">Home</a></li>
+      <li><a class="nav-link block" href="#catalog">Catalog</a></li>
+      <li><a class="nav-link block" href="#about">About</a></li>
+    </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="hero-title" class="overflow-hidden bg-linear-to-br from-indigo-950 via-violet-900 to-fuchsia-900 text-white">
+      <div class="mx-auto grid max-w-7xl items-center gap-4 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-12">
+        <div>
+          <p class="mb-3 inline-block rounded-full bg-yellow-300 px-4 py-1 text-sm font-bold text-slate-900">Portfolio learning project</p>
+          <h1 id="hero-title" class="text-4xl font-extrabold leading-tight sm:text-6xl">Bright ideas for <span class="text-cyan-300">everyday life</span></h1>
+          <p class="mt-4 max-w-lg text-lg text-violet-100">Explore twelve imaginary gadgets across audio, wearables and home. Search, filter and sort them instantly.</p>
+          <a href="#catalog" class="mt-6 inline-block rounded-full bg-white px-7 py-3 text-lg font-bold text-violet-900 transition hover:scale-105">Browse the catalog</a>
+        </div>
+        <div>
+          <canvas id="hero-canvas" class="h-64 w-full sm:h-80 lg:h-[26rem]" aria-hidden="true"></canvas>
+          <div class="flex h-11 justify-center">
+            <button id="motion-toggle" type="button" class="nav-link border border-white/40 text-sm" hidden>Pause 3D animation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" aria-labelledby="catalog-title" class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <h2 id="catalog-title" class="text-3xl font-extrabold sm:text-4xl">Product catalog</h2>
+
+      <div class="mt-6 rounded-3xl bg-white p-4 shadow-md ring-1 ring-violet-100 sm:p-6">
+        <form id="search-form" role="search" class="grid gap-4 md:grid-cols-[1fr_16rem]">
+          <div>
+            <label for="search" class="mb-1 block font-semibold">Search products</label>
+            <input id="search" type="search" class="field" placeholder="Try “smart” or “lamp”" autocomplete="off" aria-describedby="search-help">
+            <p id="search-help" class="mt-1 text-sm text-slate-600">Press / to jump here, Esc to clear.</p>
+          </div>
+          <div>
+            <label for="sort" class="mb-1 block font-semibold">Sort by</label>
+            <select id="sort" class="field">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </div>
+        </form>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="category-chips" role="group" aria-label="Filter by category" class="flex flex-wrap gap-2"></div>
+          <button id="clear-filters" type="button" class="min-h-11 rounded-full border-2 border-rose-700 px-5 py-2 font-semibold text-rose-700 hover:bg-rose-50">Clear filters</button>
+        </div>
+      </div>
+
+      <p id="result-status" role="status" class="my-5 text-lg font-semibold text-slate-700"></p>
+      <ul id="product-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></ul>
+
+      <div id="empty-state" class="rounded-3xl border-2 border-dashed border-violet-400 bg-white p-8 text-center sm:p-12" hidden>
+        <p class="text-5xl" aria-hidden="true">🔍</p>
+        <h3 class="mt-3 text-2xl font-bold">No products found</h3>
+        <p id="empty-text" class="mx-auto mt-2 max-w-lg wrap-anywhere text-slate-600"></p>
+        <div id="empty-actions" class="mt-5 flex flex-wrap justify-center gap-3"></div>
+      </div>
+      <noscript><p class="rounded-xl bg-yellow-200 p-4 font-semibold">Please enable JavaScript to see the products.</p></noscript>
+    </section>
+
+    <section id="about" aria-labelledby="about-title" class="bg-linear-to-r from-cyan-100 via-violet-100 to-pink-100">
+      <div class="mx-auto max-w-3xl px-4 py-12 text-center">
+        <h2 id="about-title" class="text-3xl font-extrabold">About this project</h2>
+        <p class="mt-3 text-lg text-slate-700">An independent portfolio learning project built with HTML, Tailwind CSS, JavaScript and Three.js. All products and prices are fictional, nothing is for sale, and there is no company or client work involved.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-indigo-950 px-4 py-6 text-center text-violet-100">PrismMarket · Fictional catalog for learning</footer>
+
+  <button id="to-top" type="button" class="btn-primary fixed bottom-4 right-4 z-30 shadow-xl" hidden>↑ Top</button>
+
+  <dialog id="quick-view" aria-labelledby="quick-name" class="m-auto max-h-[90dvh] w-[min(92vw,32rem)] overflow-y-auto rounded-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-indigo-950/70">
+    <img id="quick-image" src="assets/images/aurora-headphones.svg" alt="" width="400" height="300" class="w-full">
+    <div class="p-6">
+      <p id="quick-category" class="text-sm font-bold uppercase text-violet-700"></p>
+      <h2 id="quick-name" class="text-2xl font-extrabold"></h2>
+      <p id="quick-description" class="mt-2 text-slate-600"></p>
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <p id="quick-price" class="text-3xl font-extrabold"></p>
+        <form method="dialog"><button class="btn-primary">Close</button></form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/hero3d.js"></script>
+</body>
+</html>
